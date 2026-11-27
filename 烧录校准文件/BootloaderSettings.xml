@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BootloaderSettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+<!-- 0x3F5FF6 = 4153334 -->
+<AppConfigStructStartAddress>4153334</AppConfigStructStartAddress>
+
+<ApplicationCodeSectorMask>6</ApplicationCodeSectorMask>
+
+<!-- 0x3F2000 = 4136960 -->
+<ApplicationCodeMinAddress>4136960</ApplicationCodeMinAddress>
+
+<!-- 0x3F5FFF = 4153343 -->
+<ApplicationCodeMaxAddress>4153343</ApplicationCodeMaxAddress>
+
+</BootloaderSettings>
