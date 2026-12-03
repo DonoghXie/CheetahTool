@@ -23,6 +23,11 @@ namespace PiccoloSPI {
         SwStatus = 0x67,    // 引导加载程序软件状态读取 (33h)
         SwMode = 0xFD,    // Piccolo 编程模式读取 (7Eh)
 
+        // SPI 命令规格——IAP命令
+        // 需要携带辅助操作码
+        // 擦除：0x00，起始地址和长度：0x01，编程：0x02，验证数据：0x03
+        IAPcmd = 0xF6,    // Piccolo IAP 命令 (7Fh)
+
         // SPI 命令规格——主应用程序
         MasterOnOffSet = 0x02,    // 主器件开关设置 (01h)
         MasterOnOffStatusRead = 0x03,    // 主器件开关读取 (01h)

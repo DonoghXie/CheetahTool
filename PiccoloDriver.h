@@ -7,33 +7,33 @@
 #include "PiccoloProtocol.h"
 
 namespace PiccoloDriver {
-    // ============================= Êı¾İ½á¹¹ =============================
+    // ============================= æ•°æ®ç»“æ„ =============================
 
     struct SwVersion {
-        u08 major = 0;      // Ö÷Òª°æ±¾
-        u08 minor = 0;      // ´ÎÒª°æ±¾
-        u16 build = 0;      // ÄÚ²¿°æ±¾
+        u08 major = 0;      // ä¸»è¦ç‰ˆæœ¬
+        u08 minor = 0;      // æ¬¡è¦ç‰ˆæœ¬
+        u16 build = 0;      // å†…éƒ¨ç‰ˆæœ¬
     };
 
     struct Dlpc120RtlVersion {
-        u08 major = 0;      // Ö÷Òª°æ±¾
-        u08 minor = 0;      // ´ÎÒª°æ±¾
-        u16 build = 0;      // ÄÚ²¿°æ±¾
+        u08 major = 0;      // ä¸»è¦ç‰ˆæœ¬
+        u08 minor = 0;      // æ¬¡è¦ç‰ˆæœ¬
+        u16 build = 0;      // å†…éƒ¨ç‰ˆæœ¬
     };
 
     struct SwStatus {
-        u08 byte1 = 0;      // ¶ÔÓ¦ÊÖ²áÖĞµÄ×Ö½Ú 3
-        u08 byte2 = 0;      // ¶ÔÓ¦ÊÖ²áÖĞµÄ×Ö½Ú 4
-        u08 byte3 = 0;      // ¶ÔÓ¦ÊÖ²áÖĞµÄ×Ö½Ú 5
-        u08 byte4 = 0;      // ¶ÔÓ¦ÊÖ²áÖĞµÄ×Ö½Ú 6
+        u08 byte1 = 0;      // å¯¹åº”æ‰‹å†Œä¸­çš„å­—èŠ‚ 3
+        u08 byte2 = 0;      // å¯¹åº”æ‰‹å†Œä¸­çš„å­—èŠ‚ 4
+        u08 byte3 = 0;      // å¯¹åº”æ‰‹å†Œä¸­çš„å­—èŠ‚ 5
+        u08 byte4 = 0;      // å¯¹åº”æ‰‹å†Œä¸­çš„å­—èŠ‚ 6
     };
 
     struct AsicAppFlashVersion {
-        QByteArray ver;
+        u32 ver = 0;
     };
 
     struct CalibrationFileFormat {
-        QString ver;
+        u32 ver = 0;
     };
 
     struct AsicBistResult {
@@ -48,75 +48,96 @@ namespace PiccoloDriver {
         u32 ASIC_flash_file_ID = 0;
     };
 
-    // ============================= Ã¶¾Ù¶¨Òå =============================
+    // ============================= æšä¸¾å®šä¹‰ =============================
 
-    enum ASIC_Init_Type : u08 {
-        Unknown = 0xFF,     // Î´Öª
+    enum AsicInitType : u08 {
+        Unknown_AsicInitType = 0xFF,     // æœªçŸ¥
         FPGA    = 0x00,     // FPGA
-        ODT_OFF = 0x01,     // Íâ²¿ÖÕ¶Ë
-        ODT_ON  = 0x02,     // Æ¬ÉÏÖÕ¶Ë
+        ODT_OFF = 0x01,     // å¤–éƒ¨ç»ˆç«¯
+        ODT_ON  = 0x02,     // ç‰‡ä¸Šç»ˆç«¯
     };
 
     enum MasterStatus : u08 {
-        Unknown = 0xFF,     // Î´Öª
-        OFF     = 0x00,     // ¹Ø±Õ
-        ON      = 0x01,     // ¿ªÆô
+        Unknown_MasterStatus = 0xFF,     // æœªçŸ¥
+        OFF     = 0x00,     // å…³é—­
+        ON      = 0x01,     // å¼€å¯
     };
 
     enum SwMode : u08 {
-        Unknown     = 0xFF, // Î´Öª
-        Bootloader  = 0x00, // Boot ³ÌĞò
-        Application = 0x01, // App ³ÌĞò
+        Unknown_SwMode = 0xFF, // æœªçŸ¥
+        Bootloader  = 0x00, // Boot ç¨‹åº
+        Application = 0x01, // App ç¨‹åº
     };
 
-    enum I2C_ClockRate : u08 {
-        Unknown     = 0xFF, // Î´Öª
+    enum I2c_ClockRate : u08 {
+        Unknown_I2c_ClockRate = 0xFF, // æœªçŸ¥
         Freq_400kHz = 0x00, // 400kHz
         Freq_100kHz = 0x01, // 100kHz
     };
-    // ---- ´íÎóÂë ¡ú ×Ö·û´® ----
+    // ---- é”™è¯¯ç  â†’ å­—ç¬¦ä¸² ----
     QString error_to_string(int code);
 
-    // ---- ×ª»»¹¤¾ß ----
+    // ---- è½¬æ¢å·¥å…· ----
     QString sw_status_to_string(const SwStatus& status);
+    QString bist_status_text(u08 code);
 
-    // ---- Piccolo ¶ÁÈ¡ ----
-    int read_sw_version(Cheetah ch, SwVersion& version);
+    // ---- Piccolo è¯»å– ----
+    int read_SwVersion(Cheetah ch, SwVersion& version);
     int read_sw_status(Cheetah ch, SwStatus& status);
     int read_sw_mode(Cheetah ch, SwMode& mode);
     int read_master_onoff_status(Cheetah ch, MasterStatus& status);
     int read_calibration_file_format_version(Cheetah ch, CalibrationFileFormat& version);
-    int read_Dlpc120RtlVersion(Cheetah ch, Dlpc120RtlVersion& version);
-    int read_AsicAppFlashVersion(Cheetah ch, AsicAppFlashVersion& version);
-    int read_ASIC_init_type(Cheetah ch, ASIC_Init_Type& init_type);
-    int read_AsicBistResult(Cheetah ch, AsicBistResult& result);
-    int read_ASIC_I2C_ClockRate(Cheetah ch, I2C_ClockRate& i2c_clock_rate);
-    int read_CalibrationDataVersion(Cheetah ch, CalibrationDataVersion& version);
+    int read_dlpc120_rtl_version(Cheetah ch, Dlpc120RtlVersion& version);
+    int read_asic_app_flash_version(Cheetah ch, AsicAppFlashVersion& version);
+    int read_asic_init_type(Cheetah ch, AsicInitType& init_type);
+    int read_asic_bist_result(Cheetah ch, AsicBistResult& result);
+    int read_asic_i2c_clock_rate(Cheetah ch, I2c_ClockRate& i2c_clock_rate);
+    int read_calibration_data_version(Cheetah ch, CalibrationDataVersion& version);
 
-    // ---- Piccolo ÉèÖÃ ----
+    // ---- Piccolo è®¾ç½® ----
     int set_master_onoff(Cheetah ch, MasterStatus setting);
     int set_sw_mode(Cheetah ch, SwMode mode);
 
     /**
-     * @brief Ç©Ãû½â°ü
-     * @param ch            Cheetah ¾ä±ú
-     * @param byte_delay_ns Ã¿¸ö×Ö½Ú·¢ËÍºóµÄÑÓ³Ù£¬µ¥Î»ÄÉÃë
-     * @param rx_out        [Êä³ö] ½ÓÊÕµ½µÄÔ­Ê¼×Ö½ÚÁ÷
-     * @return ³É¹¦·µ»Ø 0£¬Ê§°Ü·µ»Ø¸ºÊı
+     * @brief ç­¾åè§£åŒ…
+     * @param ch            Cheetah å¥æŸ„
+     * @param byte_delay_ns æ¯ä¸ªå­—èŠ‚å‘é€åçš„å»¶è¿Ÿï¼Œå•ä½çº³ç§’
+     * @param rx_out        [è¾“å‡º] æ¥æ”¶åˆ°çš„åŸå§‹å­—èŠ‚æµ
+     * @return æˆåŠŸè¿”å› 0ï¼Œå¤±è´¥è¿”å›è´Ÿæ•°
      */
     int parse_packet_with_signature(Cheetah ch, int byte_delay_ns, QByteArray& rx_out);
 
     /**
-     * @brief read_custom_cmd ·¢ËÍ×Ô¶¨ÒåÃüÁî£¬²¢½ÓÊÕÏìÓ¦
-     * @param ch            Cheetah ¾ä±ú
-     * @param opcode        ÃüÁî×Ö
-     * @param payload       ·¢ËÍÊı¾İ
-     * @param ndummy        ¿Õ×Ö½ÚÊı£¨·¢ËÍ¶Ë£º·¢ËÍ ndummy ¸ö 0x00£»½ÓÊÕ¶Ë£º½ÓÊÕ ndummy ¸ö 0xFF£©
-     * @param byte_delay_ns Ã¿¸ö×Ö½Ú·¢ËÍºóµÄÑÓ³Ù£¬µ¥Î»ÄÉÃë
-     * @param rx_out        [Êä³ö] ½ÓÊÕµ½µÄÔ­Ê¼×Ö½ÚÁ÷
-     * @return 0 ±íÊ¾³É¹¦£¬¸ºÊı±íÊ¾Ê§°Ü
+     * @brief read_custom_cmd å‘é€è‡ªå®šä¹‰å‘½ä»¤ï¼Œå¹¶æ¥æ”¶å“åº”
+     * @param ch            Cheetah å¥æŸ„
+     * @param opcode        å‘½ä»¤å­—
+     * @param payload       å‘é€æ•°æ®
+     * @param ndummy        ç©ºå­—èŠ‚æ•°ï¼ˆå‘é€ç«¯ï¼šå‘é€ ndummy ä¸ª 0x00ï¼›æ¥æ”¶ç«¯ï¼šæ¥æ”¶ ndummy ä¸ª 0xFFï¼‰
+     * @param byte_delay_ns æ¯ä¸ªå­—èŠ‚å‘é€åçš„å»¶è¿Ÿï¼Œå•ä½çº³ç§’
+     * @param rx_out        [è¾“å‡º] æ¥æ”¶åˆ°çš„åŸå§‹å­—èŠ‚æµ
+     * @return 0 è¡¨ç¤ºæˆåŠŸï¼Œè´Ÿæ•°è¡¨ç¤ºå¤±è´¥
      */
     int read_custom_cmd(Cheetah ch, PiccoloSPI::Opcode opcode,
         const QByteArray& payload, int ndummy,
         int byte_delay_ns, QByteArray& rx_out);
+
+    /**
+     * @brief æ¸è¿›å¼è¯»å–ï¼šé€æ‰¹å‘ Dummy æ¢æµ‹å“åº”ï¼Œæ”¶åˆ° 0x01 åæŒ‰åè®®æ”¶å®Œæ•´å¸§
+     * @param ch                Cheetah å¥æŸ„
+     * @param opcode            å‘½ä»¤å­—
+     * @param payload           å‘½ä»¤æºå¸¦çš„æ•°æ®ï¼ˆå¯ä¸ºç©ºï¼‰
+     * @param max_probe_dummy   æ¢æµ‹ 0x01 çš„æœ€å¤§ Dummy æ•°ï¼ˆè¶…æ—¶ä¸Šé™ï¼‰
+     * @param max_frame_bytes   æ”¶å®Œæ•´å¸§çš„æœ€å¤§ç‰©ç†å­—èŠ‚æ•°
+     * @param byte_delay_ns     æ¯å­—èŠ‚é—´çš„å»¶æ—¶ï¼ˆnsï¼‰
+     * @param rx_frame          [è¾“å‡º] å®Œæ•´çš„ç‰©ç†å“åº”å¸§ï¼ˆä» 0x01 åˆ°æ ¡éªŒå’Œï¼Œå«è½¬ä¹‰ï¼‰
+     * @return 0=æˆåŠŸï¼›-4=SPIå¤±è´¥ï¼›-5=æ¢æµ‹è¶…æ—¶ï¼›-6=æ— æ•ˆè½¬ä¹‰ï¼›-7=å¸§æœªæ”¶å®Œæ•´
+     */
+    int read_custom_cmd_progressive(
+        Cheetah ch,
+        PiccoloSPI::Opcode opcode,
+        const QByteArray& payload,
+        int max_probe_dummy,
+        int max_frame_bytes,
+        int byte_delay_ns,
+        QByteArray& rx_frame);
 } // namespace PiccoloDriver

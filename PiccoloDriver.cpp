@@ -3,31 +3,42 @@
 #include <QStringList>
 
 namespace PiccoloDriver {
-    // ============================= ¹¤¾ßº¯Êı =============================
+    // ============================= å·¥å…·å‡½æ•° =============================
     QString error_to_string(int code)
     {
         switch (code) {
-        case  0: return QStringLiteral("³É¹¦");
-        case -1: return QStringLiteral("Éè±¸Î´´ò¿ª");
-        case -2: return QStringLiteral("×Ö½ÚÑÓÊ±ÅÅÈëÊ§°Ü");
-        case -3: return QStringLiteral("batch ³¤¶ÈÒì³£");
-        case -4: return QStringLiteral("batch_shift Ê§°Ü");
-        case -5: return QStringLiteral("Î´ÊÕµ½ Piccolo ÏìÓ¦£¨¿ÉÔö´ó NDUMMY£©");
-        case -6: return QStringLiteral("Piccolo ÏìÓ¦½âÎöÊ§°Ü");
-        case -7: return QStringLiteral("ÏìÓ¦È±ÉÙ³¤¶È×Ö½Ú");
-        case -8: return QStringLiteral("ÏìÓ¦Êı¾İ²»ÍêÕû");
-        case -9: return QStringLiteral("Ğ£ÑéºÍ´íÎó");
-        case -10: return QStringLiteral("ÏìÓ¦Êı¾İ³¤¶È²»·ûºÏÔ¤ÆÚ");
-        case -11: return QStringLiteral("¶ÓÁĞÇå³ıÊ§°Ü");
-        case -12: return QStringLiteral("¶ÓÁĞÊ¹ÄÜÊ§°Ü");
-        case -13: return QStringLiteral("SS Æ¬Ñ¡Ê§°Ü");
-        case -14: return QStringLiteral("Ç©Ãû¶Ô±ÈÊ§°Ü");
-        default: return QStringLiteral("Î´Öª´íÎó(%1)").arg(code);
+        case  0: return QStringLiteral("æˆåŠŸ");
+        case -1: return QStringLiteral("è®¾å¤‡æœªæ‰“å¼€");
+        case -2: return QStringLiteral("å­—èŠ‚å»¶æ—¶æ’å…¥å¤±è´¥");
+        case -3: return QStringLiteral("batch é•¿åº¦å¼‚å¸¸");
+        case -4: return QStringLiteral("batch_shift å¤±è´¥");
+        case -5: return QStringLiteral("æœªæ”¶åˆ° Piccolo å“åº”ï¼ˆå¯å¢å¤§ NDUMMYï¼‰");
+        case -6: return QStringLiteral("Piccolo å“åº”è§£æå¤±è´¥");
+        case -7: return QStringLiteral("å“åº”ç¼ºå°‘é•¿åº¦å­—èŠ‚");
+        case -8: return QStringLiteral("å“åº”æ•°æ®ä¸å®Œæ•´");
+        case -9: return QStringLiteral("æ ¡éªŒå’Œé”™è¯¯");
+        case -10: return QStringLiteral("å“åº”æ•°æ®é•¿åº¦ä¸ç¬¦åˆé¢„æœŸ");
+        case -11: return QStringLiteral("é˜Ÿåˆ—æ¸…é™¤å¤±è´¥");
+        case -12: return QStringLiteral("é˜Ÿåˆ—ä½¿èƒ½å¤±è´¥");
+        case -13: return QStringLiteral("SS ç‰‡é€‰å¤±è´¥");
+        case -14: return QStringLiteral("ç­¾åå¯¹æ¯”å¤±è´¥");
+        default: return QStringLiteral("æœªçŸ¥é”™è¯¯(%1)").arg(code);
+        }
+    }
+
+    QString bist_status_text(u08 code)
+    {
+        switch (code) {
+        case 0: return QStringLiteral("å¤±è´¥");
+        case 1: return QStringLiteral("æˆåŠŸ");
+        case 2: return QStringLiteral("æœªçŸ¥");
+        case 3: return QStringLiteral("æœªæ‰§è¡Œ");
+        default: return QStringLiteral("æ— æ•ˆ(%1)").arg(code);
         }
     }
     // ====================================================================
 
-    // ============================= ASICÈí¼ş×´Ì¬ =============================
+    // ============================= ASICè½¯ä»¶çŠ¶æ€ =============================
     namespace {
 
         struct PiccoloStatusBit {
@@ -38,30 +49,30 @@ namespace PiccoloDriver {
 
         constexpr PiccoloStatusBit kStatusBits[] = {
             // byte1
-            { 0, 0, "SPI ÎŞĞ§ÃüÁî" },
-            { 0, 1, "SPI ÎŞĞ§Êı¾İ" },
-            { 0, 2, "SPI ÃüÁî²»¿ÉÓÃ" },
-            { 0, 3, "SPI ²»ÍêÕûÃüÁî" },
-            { 0, 4, "SPI ¶ÁÈ¡Êı¾İÎŞĞ§" },
-            { 0, 7, "SPI ³¬ÏŞ¼ì²â" },
+            { 0, 0, "SPI æ— æ•ˆå‘½ä»¤" },
+            { 0, 1, "SPI æ— æ•ˆæ•°æ®" },
+            { 0, 2, "SPI å‘½ä»¤ä¸å¯ç”¨" },
+            { 0, 3, "SPI ä¸å®Œæ•´å‘½ä»¤" },
+            { 0, 4, "SPI è¯»å–æ•°æ®æ— æ•ˆ" },
+            { 0, 7, "SPI è¶…é™æ£€æµ‹" },
             // byte2
-            { 1, 5, "Êı¾İ³¬³ö·¶Î§" },
+            { 1, 5, "æ•°æ®è¶…å‡ºèŒƒå›´" },
             // byte3
-            { 2, 3, "ÉÁ´æÉÈÇø²Á³ıÊ§°Ü" },
-            { 2, 4, "ÉÁ´æ±à³ÌÊ§°Ü" },
-            { 2, 5, "½ÓÊÕµ½Î´´¦ÀíµÄÖĞ¶Ï" },
-            { 2, 6, "¼ÆÊ±Æ÷´íÎó" },
+            { 2, 3, "é—ªå­˜æ‰‡åŒºæ“¦é™¤å¤±è´¥" },
+            { 2, 4, "é—ªå­˜ç¼–ç¨‹å¤±è´¥" },
+            { 2, 5, "æ¥æ”¶åˆ°æœªå¤„ç†çš„ä¸­æ–­" },
+            { 2, 6, "è®¡æ—¶å™¨é”™è¯¯" },
             // byte4
-            { 3, 4, "SPI Ğ£ÑéºÍ²»Æ¥Åä" },
-            { 3, 5, "SPI ºöÂÔÁËÒ»Ğ©×Ö½Ú" },
-            { 3, 6, "SPI ³¤¶È²»Æ¥Åä/ÆäËû´íÎó" },
-            { 3, 7, "SPI ¼ì²âµ½×ªÒå×Ö·û" },
+            { 3, 4, "SPI æ ¡éªŒå’Œä¸åŒ¹é…" },
+            { 3, 5, "SPI å¿½ç•¥äº†ä¸€äº›å­—èŠ‚" },
+            { 3, 6, "SPI é•¿åº¦ä¸åŒ¹é…/å…¶ä»–é”™è¯¯" },
+            { 3, 7, "SPI æ£€æµ‹åˆ°è½¬ä¹‰å­—ç¬¦" },
         };
 
     } // anonymous namespace
     // ====================================================================
 
-    // ============================= ×´Ì¬×ª×Ö·û´® =============================
+    // ============================= çŠ¶æ€è½¬å­—ç¬¦ä¸² =============================
     QString sw_status_to_string(const SwStatus& status)
     {
         const u08 bytes[4] = { status.byte1, status.byte2, status.byte3, status.byte4 };
@@ -75,13 +86,13 @@ namespace PiccoloDriver {
         }
 
         return activeBits.isEmpty()
-            ? QStringLiteral("×´Ì¬Õı³££¨ÎŞ´íÎóÎ»£©")
-            : activeBits.join(QStringLiteral("£»"));
+            ? QStringLiteral("çŠ¶æ€æ­£å¸¸ï¼ˆæ— é”™è¯¯ä½ï¼‰")
+            : activeBits.join(QStringLiteral("ï¼›"));
     }
     // ====================================================================
 
-    /**************************************** ¶ÁÈ¡ ****************************************/
-    int read_sw_version(Cheetah ch, SwVersion& version)
+    /**************************************** è¯»å– ****************************************/
+    int read_SwVersion(Cheetah ch, SwVersion& version)
     {
         const int NDUMMY = 15;
         const int BYTE_DELAY_NS = 1000000;
@@ -92,7 +103,7 @@ namespace PiccoloDriver {
         int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::SwVersion,
             QByteArray(), NDUMMY, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
@@ -104,12 +115,12 @@ namespace PiccoloDriver {
         if (!ret) return -6;
 
         if (respFrame.data.size() < 1) {
-            qWarning() << "ÏìÓ¦Êı¾İÎª¿Õ";
+            qWarning() << "å“åº”æ•°æ®ä¸ºç©º";
             return -10;
         }
 
         if (respFrame.len != 4) {
-            qWarning() << "ÎŞĞ§Èí¼ş°æ±¾Êı¾İ³¤¶È" << respFrame.len;
+            qWarning() << "æ— æ•ˆè½¯ä»¶ç‰ˆæœ¬æ•°æ®é•¿åº¦" << respFrame.len;
             return -10;
         }
 
@@ -132,7 +143,7 @@ namespace PiccoloDriver {
         int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::SwStatus,
             QByteArray(), NDUMMY, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
@@ -153,50 +164,58 @@ namespace PiccoloDriver {
 
     int read_sw_mode(Cheetah ch, SwMode& mode)
     {
-        const int NDUMMY = 15;
+        const int MAX_PROBE_DUMMY = 5000;
+        const int MAX_FRAME_BYTES = 50;
         const int BYTE_DELAY_NS = 1000000;
 
         if (ch < 0) return -1;
 
         QByteArray rx_packet;
-        int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::SwMode,
-            QByteArray(), NDUMMY, BYTE_DELAY_NS, rx_packet);
+        int ret = read_custom_cmd_progressive(ch, PiccoloSPI::Opcode::SwMode,
+            QByteArray(), MAX_PROBE_DUMMY, MAX_FRAME_BYTES, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
         PiccoloSPI::ResponseFrame respFrame;
-        int cmd_phy_len = PiccoloSPI::build_piccolo_packet(
-            PiccoloSPI::Opcode::SwMode, QByteArray()).size();
+        int cmd_phy_len = 0;
 
         ret = PiccoloSPI::parse_piccolo_packet(rx_packet, cmd_phy_len, respFrame);
         if (!ret) return -6;
 
         mode = (static_cast<u08>(respFrame.data[0]) & 0x01)
-            ? SwMode::bootloader
-            : SwMode::application;
+            ? SwMode::Bootloader
+            : SwMode::Application;
         return 0;
     }
 
     int read_master_onoff_status(Cheetah ch, MasterStatus& status)
     {
-        const int NDUMMY = 15;
+        const int MAX_PROBE_DUMMY = 5000;
+        const int MAX_FRAME_BYTES = 50;
         const int BYTE_DELAY_NS = 1000000;
+        
 
         if (ch < 0) return -1;
 
         QByteArray rx_packet;
-        int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::MasterOnOffStatusRead,
-            QByteArray(), NDUMMY, BYTE_DELAY_NS, rx_packet);
+
+        int ret = read_custom_cmd_progressive(ch, PiccoloSPI::Opcode::MasterOnOffStatusRead,
+                QByteArray(), MAX_PROBE_DUMMY, MAX_FRAME_BYTES, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
+            return ret;
+        }
+
+
+        if (ret != 0) {
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
         PiccoloSPI::ResponseFrame respFrame;
-        int cmd_phy_len = PiccoloSPI::build_piccolo_packet(
-            PiccoloSPI::Opcode::MasterOnOffStatusRead, QByteArray()).size();
+        int cmd_phy_len = 0;
 
         ret = PiccoloSPI::parse_piccolo_packet(rx_packet, cmd_phy_len, respFrame);
         if (!ret) return -6;
@@ -216,7 +235,7 @@ namespace PiccoloDriver {
         int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::CalFileFormatVersion,
             QByteArray(), NDUMMY, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
@@ -227,17 +246,14 @@ namespace PiccoloDriver {
         ret = PiccoloSPI::parse_piccolo_packet(rx_packet, cmd_phy_len, respFrame);
         if (!ret) return -6;
 
-        // ĞŞ¸´µã£ºÔ­´úÂë data[1] ±»ÖØ¸´Ê¹ÓÃ£¬×îºóÒ»´¦Ó¦Îª data[3]£»
-        // ÁíÍâ QString(u08) »á×ß QString(QChar)£¬ÒâÍ¼²»Ã÷£¬¸ÄÎª×Ö·û´®Æ´½Ó
-        version.ver = QString("%1.%2.%3.%4")
-            .arg(static_cast<u08>(respFrame.data[0]))
-            .arg(static_cast<u08>(respFrame.data[1]))
-            .arg(static_cast<u08>(respFrame.data[2]))
-            .arg(static_cast<u08>(respFrame.data[3]));
+        version.ver = (static_cast<u32>(static_cast<u08>(respFrame.data[0])) << 24) |
+            (static_cast<u32>(static_cast<u08>(respFrame.data[1])) << 16) |
+            (static_cast<u32>(static_cast<u08>(respFrame.data[2])) << 8) |
+            static_cast<u32>(static_cast<u08>(respFrame.data[3]));
         return 0;
     }
 
-    int read_Dlpc120RtlVersion(Cheetah ch, Dlpc120RtlVersion& version)
+    int read_dlpc120_rtl_version(Cheetah ch, Dlpc120RtlVersion& version)
     {
         const int NDUMMY = 15;
         const int BYTE_DELAY_NS = 1000000;
@@ -250,7 +266,7 @@ namespace PiccoloDriver {
         int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::AsicRegRead, cmd_data,
             NDUMMY, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
@@ -268,7 +284,7 @@ namespace PiccoloDriver {
         return 0;
     }
 
-    int read_AsicAppFlashVersion(Cheetah ch, AsicAppFlashVersion& version)
+    int read_asic_app_flash_version(Cheetah ch, AsicAppFlashVersion& version)
     {
         const int NDUMMY = 15;
         const int BYTE_DELAY_NS = 1000000;
@@ -281,7 +297,7 @@ namespace PiccoloDriver {
         int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::AsicRegRead, cmd_data,
             NDUMMY, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
@@ -292,16 +308,15 @@ namespace PiccoloDriver {
         ret = PiccoloSPI::parse_piccolo_packet(rx_packet, cmd_phy_len, respFrame);
         if (!ret) return -6;
 
-        QByteArray versionData;
-        version.ver = versionData
-            .append(respFrame.data[3])
-            .append(respFrame.data[2])
-            .append(respFrame.data[1])
-            .append(respFrame.data[0]);
+        
+        version.ver = static_cast<u32>(static_cast<u08>(respFrame.data[0])) |
+            (static_cast<u32>(static_cast<u08>(respFrame.data[1])) << 8) |
+            (static_cast<u32>(static_cast<u08>(respFrame.data[2])) << 16) |
+            (static_cast<u32>(static_cast<u08>(respFrame.data[3])) << 24);
         return 0;
     }
 
-    int read_ASIC_init_type(Cheetah ch, ASIC_Init_Type& init_type)
+    int read_asic_init_type(Cheetah ch, AsicInitType& init_type)
     {
         const int NDUMMY = 15;
         const int BYTE_DELAY_NS = 1000000;
@@ -312,7 +327,7 @@ namespace PiccoloDriver {
         int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::AsicInitType,
             QByteArray(), NDUMMY, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
@@ -323,11 +338,11 @@ namespace PiccoloDriver {
         ret = PiccoloSPI::parse_piccolo_packet(rx_packet, cmd_phy_len, respFrame);
         if (!ret) return -6;
 
-        init_type = static_cast<ASIC_Init_Type>(static_cast<u08>(respFrame.data[0]));
+        init_type = static_cast<AsicInitType>(static_cast<u08>(respFrame.data[0]));
         return 0;
     }
 
-    int read_AsicBistResult(Cheetah ch, AsicBistResult& result)
+    int read_asic_bist_result(Cheetah ch, AsicBistResult& result)
     {
         const int NDUMMY = 30;
         const int BYTE_DELAY_NS = 1000000;
@@ -338,7 +353,7 @@ namespace PiccoloDriver {
         int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::AsicBistResult,
             QByteArray(), NDUMMY, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
@@ -369,7 +384,7 @@ namespace PiccoloDriver {
         return 0;
     }
 
-    int read_ASIC_I2C_ClockRate(Cheetah ch, I2C_ClockRate& i2c_clock_rate)
+    int read_asic_i2c_clock_rate(Cheetah ch, I2c_ClockRate& i2c_clock_rate)
     {
         const int NDUMMY = 15;
         const int BYTE_DELAY_NS = 1000000;
@@ -380,7 +395,7 @@ namespace PiccoloDriver {
         int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::AsicI2CClockRate,
             QByteArray(), NDUMMY, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
@@ -391,11 +406,11 @@ namespace PiccoloDriver {
         ret = PiccoloSPI::parse_piccolo_packet(rx_packet, cmd_phy_len, respFrame);
         if (!ret) return -6;
 
-        i2c_clock_rate = static_cast<I2C_ClockRate>(static_cast<u08>(respFrame.data[0]));
+        i2c_clock_rate = static_cast<I2c_ClockRate>(static_cast<u08>(respFrame.data[0]));
         return 0;
     }
 
-    int read_CalibrationDataVersion(Cheetah ch, CalibrationDataVersion& version)
+    int read_calibration_data_version(Cheetah ch, CalibrationDataVersion& version)
     {
         const int NDUMMY = 15;
         const int BYTE_DELAY_NS = 1000000;
@@ -406,7 +421,7 @@ namespace PiccoloDriver {
         int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::CalFileDataVersion,
             QByteArray(), NDUMMY, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
 
@@ -431,7 +446,7 @@ namespace PiccoloDriver {
         return 0;
     }
 
-    /**************************************** ÉèÖÃ ****************************************/
+    /**************************************** è®¾ç½® ****************************************/
     int set_master_onoff(Cheetah ch, MasterStatus setting)
     {
         const int NDUMMY = 15;
@@ -446,7 +461,7 @@ namespace PiccoloDriver {
         int ret = read_custom_cmd(ch, PiccoloSPI::Opcode::MasterOnOffSet,
             setting_data, NDUMMY, BYTE_DELAY_NS, rx_packet);
         if (ret != 0) {
-            qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+            qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
             return ret;
         }
         return 0;
@@ -466,21 +481,21 @@ namespace PiccoloDriver {
         QByteArray rx_packet;
         int ret = -1;
 
-        if (mode == SwMode::bootloader) {
+        if (mode == SwMode::Bootloader) {           //è®¾ç½®ä¸º Bootloader æ¨¡å¼æ—¶ï¼Œå°è¯•éªŒè¯ç­¾å
             const int NDUMMY = 15;
             const int Attempts = 10;
 
             ret = read_custom_cmd(ch, PiccoloSPI::Opcode::ModeSwitch,
                 mode_data, NDUMMY, BYTE_DELAY_NS, rx_packet);
             if (ret != 0) {
-                qWarning() << "SPI ·¢ËÍÊ§°Ü, ´íÎóÔ­Òò£º" << ret;
+                qWarning() << "SPI å‘é€å¤±è´¥, é”™è¯¯åŸå› ï¼š" << ret;
                 return ret;
             }
 
             QByteArray rx_sig;
             for (int i = 0; i < Attempts; i++) {
                 ret = parse_packet_with_signature(ch, BYTE_DELAY_NS, rx_sig);
-                qDebug().noquote() << QString("³¢ÊÔÑéÖ¤Ç©Ãû %1: ÊÕµ½µÄÊı¾İÎª %2")
+                qDebug().noquote() << QString("å°è¯•éªŒè¯ç­¾å %1: æ”¶åˆ°çš„æ•°æ®ä¸º %2")
                     .arg(i + 1)
                     .arg(QString::fromLatin1(rx_sig.toHex(' ').toUpper()));
                 if (ret == 0) {
@@ -489,17 +504,17 @@ namespace PiccoloDriver {
             }
 
             if (ret != 0) {
-                qWarning() << "³¢ÊÔÑéÖ¤Ç©ÃûÊ§°Ü£¬×îºóÒ»´Î´íÎó£º" << ret;
+                qWarning() << "å°è¯•éªŒè¯ç­¾åå¤±è´¥ï¼Œæœ€åä¸€æ¬¡é”™è¯¯ï¼š" << ret;
                 return -14;
             }
         }
-        else if (mode == SwMode::application) {
+        else {                                     //è®¾ç½®ä¸º Application æ¨¡å¼æ—¶ï¼Œå‘é€å‘½ä»¤åç­‰å¾… Piccolo å“åº”
             const int NDUMMY = 100;
 
             ret = read_custom_cmd(ch, PiccoloSPI::Opcode::ModeSwitch,
                 mode_data, NDUMMY, BYTE_DELAY_NS, rx_packet);
             if (ret != 0) {
-                qWarning() << "SPI ·¢ËÍÊ§°Ü£¬´íÎóÔ­Òò£º" << ret;
+                qWarning() << "SPI å‘é€å¤±è´¥ï¼Œé”™è¯¯åŸå› ï¼š" << ret;
                 return ret;
             }
 
@@ -514,7 +529,7 @@ namespace PiccoloDriver {
         return 0;
     }
 
-    // ============================= ·¢ËÍ×Ô¶¨ÒåÃüÁî =============================
+    // ============================= å‘é€è‡ªå®šä¹‰å‘½ä»¤ =============================
     int read_custom_cmd(Cheetah ch, PiccoloSPI::Opcode opcode,
         const QByteArray& payload, int ndummy,
         int byte_delay_ns, QByteArray& rx_out)
@@ -553,7 +568,7 @@ namespace PiccoloDriver {
         return 0;
     }
 
-    // ============================= Ç©Ãû½â°ü =============================
+    // ============================= ç­¾åè§£åŒ… =============================
     int parse_packet_with_signature(Cheetah ch, int byte_delay_ns, QByteArray& rx_out)
     {
         const u08 write_signature[4] = { 0x45, 0x36, 0x27, 0x18 };
@@ -586,6 +601,123 @@ namespace PiccoloDriver {
 
         if (std::memcmp(rx_out.constData(), read_signature, 4) != 0) return -14;
 
+        return 0;
+    }
+
+    int read_custom_cmd_progressive(
+        Cheetah ch,
+        PiccoloSPI::Opcode opcode,
+        const QByteArray& payload,
+        int max_probe_dummy,
+        int max_frame_bytes,
+        int byte_delay_ns,
+        QByteArray& rx_frame)
+    {
+        rx_frame.clear();
+        if (ch < 0) return -1;
+
+        // =========================================================
+        // é˜¶æ®µ 1ï¼šæ‹‰ä½ SSï¼Œå‘å‘½ä»¤å¸§ï¼ˆå›æ˜¾ä¸¢å¼ƒï¼‰
+        // =========================================================
+        QByteArray tx_cmd = PiccoloSPI::build_piccolo_packet(opcode, payload);
+
+        ch_spi_queue_clear(ch);
+        ch_spi_queue_oe(ch, 1);
+        ch_spi_queue_ss(ch, 0x01);
+
+        for (char c : tx_cmd) {
+            ch_spi_queue_byte(ch, 1, static_cast<u08>(c));
+            if (byte_delay_ns > 0) ch_spi_queue_delay_ns(ch, byte_delay_ns);
+        }
+
+        int n = ch_spi_batch_length(ch);
+        QByteArray buf(n, 0);
+        if (ch_spi_batch_shift(ch, n, reinterpret_cast<u08*>(buf.data())) < 0) {
+            ch_spi_queue_clear(ch);
+            ch_spi_queue_ss(ch, 0x00);
+            ch_spi_batch_shift(ch, 0, nullptr);
+            return -4;
+        }
+
+        // =========================================================
+        // é˜¶æ®µ 2ï¼šé€æ‰¹æ¢æµ‹ 0x01
+        // =========================================================
+        const int PROBE_BATCH = 4;
+        int probe_sent = 0;
+        bool found = false;
+
+        while (probe_sent < max_probe_dummy && !found) {
+            int batch = std::min(PROBE_BATCH, max_probe_dummy - probe_sent);
+            ch_spi_queue_clear(ch);
+            for (int i = 0; i < batch; i++) {
+                ch_spi_queue_byte(ch, 1, 0x00);
+                if (byte_delay_ns > 0) ch_spi_queue_delay_ns(ch, byte_delay_ns);
+            }
+
+            int m = ch_spi_batch_length(ch);
+            buf.resize(m);
+            if (ch_spi_batch_shift(ch, m, reinterpret_cast<u08*>(buf.data())) < 0) {
+                ch_spi_queue_clear(ch);
+                ch_spi_queue_ss(ch, 0x00);
+                ch_spi_batch_shift(ch, 0, nullptr);
+                return -4;
+            }
+            probe_sent += batch;
+
+            for (int k = 0; k < buf.size(); k++) {
+                if (static_cast<u08>(buf[k]) == 0x01) {
+                    rx_frame.append(buf.mid(k));
+                    found = true;
+                    break;
+                }
+            }
+        }
+
+        if (!found) {
+            ch_spi_queue_clear(ch);
+            ch_spi_queue_ss(ch, 0x00);
+            ch_spi_batch_shift(ch, 0, nullptr);
+            return -5;
+        }
+
+        // =========================================================
+        // é˜¶æ®µ 3ï¼šé€å­—èŠ‚æ”¶å®Œæ•´å¸§ï¼ˆæ— è½¬ä¹‰ï¼Œç›´æ¥æŒ‰åŸå§‹å­—èŠ‚æ•°ï¼‰
+        // =========================================================
+        // ç»“æ„ï¼š[0x01] [len] [data Ã— len] [checksum]
+        // need æ˜¯å®Œæ•´å¸§çš„ç‰©ç†å­—èŠ‚æ•°ï¼Œæ— è½¬ä¹‰è†¨èƒ€
+        int need = -1;
+
+        while (rx_frame.size() < max_frame_bytes) {
+            if (need > 0 && rx_frame.size() >= need) break;
+
+            ch_spi_queue_clear(ch);
+            ch_spi_queue_byte(ch, 1, 0x00);
+            if (byte_delay_ns > 0) ch_spi_queue_delay_ns(ch, byte_delay_ns);
+
+            int m = ch_spi_batch_length(ch);
+            buf.resize(m);
+            if (ch_spi_batch_shift(ch, m, reinterpret_cast<u08*>(buf.data())) < 0) {
+                ch_spi_queue_clear(ch);
+                ch_spi_queue_ss(ch, 0x00);
+                ch_spi_batch_shift(ch, 0, nullptr);
+                return -4;
+            }
+            rx_frame.append(buf);
+
+            // æ”¶åˆ°ç¬¬ 2 å­—èŠ‚ï¼ˆlenï¼‰åï¼Œç«‹å³ç®—å‡ºå®Œæ•´å¸§é•¿
+            if (need < 0 && rx_frame.size() >= 2) {
+                u08 len = static_cast<u08>(rx_frame[1]);
+                need = 3 + len;   // 0x01 + len + data + checksum
+            }
+        }
+
+        ch_spi_queue_clear(ch);
+        ch_spi_queue_ss(ch, 0x00);
+        ch_spi_batch_shift(ch, 0, nullptr);
+
+        if (need < 0 || rx_frame.size() < need) {
+            return -7;
+        }
         return 0;
     }
 

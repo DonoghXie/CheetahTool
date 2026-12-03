@@ -59,7 +59,7 @@
 | VERSION CHECK
  ========================================================================*/
 #define CH_CFILE_VERSION   0x0400   /* v4.00 */
-#define CH_REQ_SW_VERSION  0x0306   /* v3.06 */
+#define CH_REQ_SwVersion  0x0306   /* v3.06 */
 
 /*
  * Make sure that the header file was included and that
@@ -84,7 +84,7 @@
 #define API_INCOMPATIBLE_LIBRARY     CH_INCOMPATIBLE_LIBRARY
 #define API_UNABLE_TO_LOAD_FUNCTION  CH_UNABLE_TO_LOAD_FUNCTION
 #define API_HEADER_VERSION           CH_HEADER_VERSION
-#define API_REQ_SW_VERSION           CH_REQ_SW_VERSION
+#define API_REQ_SwVersion           CH_REQ_SwVersion
 
 
 /*=========================================================================
@@ -231,7 +231,7 @@ static void *_loadFunction (const char *name, int *result) {
     /* Load the shared library if necessary */
     if (handle == 0) {
         u32 (*version) (void);
-        u16 sw_version;
+        u16 SwVersion;
         u16 api_version_req;
 
         _setSearchPath();
@@ -257,9 +257,9 @@ static void *_loadFunction (const char *name, int *result) {
             return 0;
         }
 
-        sw_version      = (u16)((version() >>  0) & 0xffff);
+        SwVersion      = (u16)((version() >>  0) & 0xffff);
         api_version_req = (u16)((version() >> 16) & 0xffff);
-        if (sw_version  < API_REQ_SW_VERSION ||
+        if (SwVersion  < API_REQ_SwVersion ||
             API_HEADER_VERSION < api_version_req)
         {
 #if API_DEBUG
@@ -268,17 +268,17 @@ static void *_loadFunction (const char *name, int *result) {
             fprintf(stderr, "  Header version  = v%d.%02d  ",
                     (API_HEADER_VERSION >> 8) & 0xff, API_HEADER_VERSION & 0xff);
 
-            if (sw_version < API_REQ_SW_VERSION)
+            if (SwVersion < API_REQ_SwVersion)
                 fprintf(stderr, "(requires library >= %d.%02d)\n",
-                        (API_REQ_SW_VERSION >> 8) & 0xff,
-                        API_REQ_SW_VERSION & 0xff);
+                        (API_REQ_SwVersion >> 8) & 0xff,
+                        API_REQ_SwVersion & 0xff);
             else
                 fprintf(stderr, "(library version OK)\n");
 
 
             fprintf(stderr, "  Library version = v%d.%02d  ",
-                    (sw_version >> 8) & 0xff,
-                    (sw_version >> 0) & 0xff);
+                    (SwVersion >> 8) & 0xff,
+                    (SwVersion >> 0) & 0xff);
 
             if (API_HEADER_VERSION < api_version_req)
                 fprintf(stderr, "(requires header >= %d.%02d)\n",
